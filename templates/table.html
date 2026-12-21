@@ -1,0 +1,23 @@
+{% set full = request.endpoint=='complaints' %}
+{% if rows %}
+<div class="scroll" tabindex="0" role="region" aria-label="Complaints">
+<table><thead><tr><th>Complaint ID</th>
+{% if g.admin %}<th>Student Name</th>{% if full %}<th>Registration Number</th>{% endif %}{% endif %}
+<th>Title</th>
+{% if full %}<th>Category</th><th>Location</th>{% endif %}
+{% if full or g.admin %}<th>Submission Date</th>{% endif %}
+<th>Status</th>{% if full %}<th>Actions</th>{% endif %}</tr></thead>
+<tbody>{% for row in rows %}
+{% set href=url_for('details',cid=row.id) %}
+<tr><td><a href="{{ href }}">CMP-{{ '%04d'|format(row.id) }}</a></td>
+{% if g.admin %}<td>{{ row.full_name }}</td>{% if full %}<td>{{ row.registration_number }}</td>{% endif %}{% endif %}
+<td>{{ row.title }}</td>
+{% if full %}<td>{{ row.category }}</td><td>{{ row.location }}</td>{% endif %}
+{% if full or g.admin %}<td>{{ row.created_at|date }}</td>{% endif %}
+<td>{{ badge(row.status) }}</td>
+{% if full %}<td><a href="{{ href }}">View Details</a>{% if g.admin %}<br><a href="{{ href }}#status">Update Status</a>{% endif %}</td>{% endif %}
+</tr>{% endfor %}</tbody></table></div>
+{% else %}
+<div class="empty">{{ icon('complaints') }}<h3>No complaints found</h3>
+{% if request.args %}<a href="{{ url_for('complaints') }}">Clear filters</a>{% elif not g.admin %}<a href="{{ url_for('submit') }}">Submit your first complaint</a>{% else %}New submissions will appear here.{% endif %}</div>
+{% endif %}

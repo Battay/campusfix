@@ -1,0 +1,42 @@
+{% from 'ui.html' import icon,logo,csrf,input,badge with context %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · CampusFix</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static',filename='css/responsive.css') }}">
+<script defer src="{{ url_for('static',filename='js/main.js') }}"></script>
+</head>
+<body class="{{ 'portal' if g.user else 'auth' }}">
+{% for kind,message in get_flashed_messages(with_categories=true) %}
+<div role="alert" class="toast {{ kind }}">{{ message }}<button aria-label="Dismiss">{{ icon('close') }}</button></div>
+{% endfor %}
+{% if not g.user %}
+<section class="hero">
+{{ logo() }}
+<div class="pitch"><h1>Better Campus,<br><span>Better Experience.</span></h1>
+<p>Report campus issues, track maintenance requests, and follow their progress in one place.</p></div>
+{% include 'campus.svg' %}
+<div class="university"><strong>COMSATS University Islamabad</strong><span>Sahiwal Campus</span></div>
+</section>
+<main>{% block auth %}{% endblock %}</main>
+{% else %}
+<aside id="sidebar">{{ logo() }}
+<nav>
+{% for endpoint,label in ([('dashboard','Dashboard'),('complaints','Manage Complaints'),('reports','Reports')] if g.admin else [('dashboard','Dashboard'),('submit','Submit Complaint'),('complaints','My Complaints')]) %}
+<a href="{{ url_for(endpoint) }}" {% if endpoint==request.endpoint or (request.endpoint=='details' and endpoint=='complaints') %}aria-current="page"{% endif %}>{{ icon(endpoint) }}{{ label }}</a>
+{% endfor %}
+</nav>
+<form method="post" action="{{ url_for('logout') }}">{{ csrf() }}<button>{{ icon('logout') }}Logout</button></form>
+</aside>
+<div class="workspace">
+<header><button id="menu" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">{{ icon('menu') }}</button>
+<strong>{{ title }}</strong><span class="today">{{ icon('date') }}{{ g.today }}</span>
+<span class="avatar">{{ (g.user.full_name.split() | map('first') | join)[:2]|upper }}</span>
+<div class="identity">{{ g.user.full_name }}<small>{{ g.user.role }}</small></div></header>
+<main>{% block content %}{% endblock %}</main>
+</div>
+{% endif %}
+</body>
+</html>

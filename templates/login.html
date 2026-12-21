@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block auth %}
+<form method="post">{{ csrf() }}
+<h2>Welcome Back</h2><p>Sign in to your CampusFix account</p>
+{{ input('Email address','email','email','Enter your email address',254,'username') }}
+{{ input('Password','password','password','Enter your password',128,'current-password') }}
+<button class="primary">Sign In {{ icon('arrow') }}</button>
+<div class="switch">New to CampusFix? <a href="{{ url_for('register') }}">Register as a student</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'student/complaint_details.html' %}
+{% block manage %}
+<h2>Student Information</h2>
+<dl><div><dt>Full name</dt><dd>{{ row.full_name }}</dd></div>
+<div><dt>Registration number</dt><dd>{{ row.registration_number }}</dd></div>
+<div><dt>Email address</dt><dd>{{ row.email }}</dd></div></dl>
+<form method="post" action="{{ url_for('update',cid=row.id) }}">{{ csrf() }}
+<label for="status">Complaint status</label>
+<div class="actions"><select name="status" id="status">{% for s in statuses %}<option {{ 'selected' if row.status==s }}>{{ s }}</option>{% endfor %}</select>
+<button class="primary">Update Status</button></div></form>
+{% endblock %}

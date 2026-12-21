@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="heading"><h1>{{ title }}</h1>{% if not g.admin %}<a class="primary" href="{{ url_for('submit') }}">{{ icon('submit') }}Submit Complaint</a>{% endif %}</div>
+<section class="panel">
+<form class="filters">
+<input type="search" name="q" aria-label="Search complaints" placeholder="Search by title, ID{{ ' or student' if g.admin }}…" value="{{ request.args.get('q','') }}">
+<select name="status" aria-label="Status"><option value="">All statuses</option>
+{% for s in statuses %}<option {{ 'selected' if request.args.status==s }}>{{ s }}</option>{% endfor %}</select>
+{% block category_filter %}{% endblock %}
+<button class="primary">Search</button><a href="{{ url_for('complaints') }}">Reset</a>
+</form>
+{% include 'table.html' %}
+</section>
+{% endblock %}

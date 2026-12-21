@@ -1,0 +1,5 @@
+{% extends 'student/complaints.html' %}
+{% block category_filter %}
+<select name="category" aria-label="Category"><option value="">All categories</option>
+{% for c in categories %}<option {{ 'selected' if request.args.category==c }}>{{ c }}</option>{% endfor %}</select>
+{% endblock %}

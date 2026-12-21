@@ -1,0 +1,31 @@
+{% macro icon(name) -%}
+{% set paths = {
+'mail':'M3 5h18v14H3z M3 6l9 7 9-7',
+'lock':'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 15v2',
+'eye':'M2 12Q12 -3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+'arrow':'M4 12h16m-6-6 6 6-6 6',
+'dashboard':'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+'submit':'M12 5v14M5 12h14',
+'complaints':'M9 5H5v16h14V5h-4 M9 3h6v4H9z M9 12h6m-6 4h4',
+'reports':'M4 3v17h17 M9 15v-5m5 5V4m5 11V8',
+'logout':'M10 4H4v16h6 M9 12h12m-5-5 5 5-5 5',
+'menu':'M3 6h18M3 12h18M3 18h18',
+'Pending':'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2',
+'In Progress':'M4 10a8 8 0 0 1 14-3l2 3m0-6v6h-6 M20 14a8 8 0 0 1-14 3l-2-3m0 6v-6h6',
+'Resolved':'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6',
+'print':'M6 8V3h12v5M6 17H3V8h18v9h-3 M6 14h12v7H6z',
+'date':'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18',
+'close':'M6 6l12 12M6 18L18 6'} %}
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ paths[name] }}"/></svg>
+{%- endmacro %}
+{% macro logo() %}
+<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#2563eb"/><path d="M8 18 24 9l16 9H8Zm4 5v10m7-10v10m7-10v4m7-4v2M8 37h13" stroke="white" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m26 34 5 5 10-12" stroke="#8df3dc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>CampusFix</div>
+{% endmacro %}
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+{% macro input(label,name,type='text',hint='',limit=80,autocomplete='') %}
+<label for="{{ name }}">{{ label }}</label><div class="input">
+{% if type in ['email','password'] %}{{ icon('mail' if type=='email' else 'lock') }}{% endif %}
+<input required id="{{ name }}" type="{{ type }}" name="{{ name }}" placeholder="{{ hint }}" maxlength="{{ limit }}" {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %} {% if type!='password' %}value="{{ request.form.get(name,'') }}"{% elif autocomplete=='new-password' %}minlength="8"{% endif %}>
+{% if type=='password' %}<button type="button" class="toggle" aria-label="Show password">{{ icon('eye') }}</button>{% endif %}</div>
+{% endmacro %}
+{% macro badge(status) %}<span class="badge s{{ statuses.index(status) }}">{{ status }}</span>{% endmacro %}

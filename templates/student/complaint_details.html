@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<article class="panel narrow">
+<a href="{{ url_for('complaints') }}">← {{ 'Manage' if g.admin else 'My' }} Complaints</a>
+<div class="heading"><strong>CMP-{{ '%04d'|format(row.id) }}</strong>{{ badge(row.status) }}</div>
+<h1>{{ row.title }}</h1>
+<dl>
+{% for label,value in [('Category',row.category),('Campus Location',row.location),('Submitted',row.created_at|date('%d %b %Y, %I:%M %p')),('Last updated',row.updated_at|date('%d %b %Y, %I:%M %p'))] %}
+<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+{% endfor %}
+</dl>
+<h2>Detailed Description</h2><p class="description">{{ row.description }}</p>
+{% block manage %}{% endblock %}
+</article>
+{% endblock %}

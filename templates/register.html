@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block auth %}
+<form method="post" class="register">{{ csrf() }}
+<h2>Student Registration</h2><p>Create your CampusFix account</p>
+{{ input('Full name','full_name','text','Your full name',80,'name') }}
+{{ input('University registration number','registration_number','text','FA24-BCS-123',30) }}
+{{ input('Email address','email','email','Your email address',254,'email') }}
+{{ input('Password','password','password','At least 8 characters',128,'new-password') }}
+{{ input('Confirm password','confirm_password','password','Repeat your password',128,'new-password') }}
+<button class="primary">Create Account {{ icon('arrow') }}</button>
+<div class="switch">Already registered? <a href="{{ url_for('login') }}">Sign in</a></div>
+</form>
+{% endblock %}

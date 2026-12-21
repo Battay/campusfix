@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="heading"><div>
+{% if request.endpoint=='reports' %}
+<h1>Complaint Summary</h1><p>COMSATS University Islamabad, Sahiwal Campus · Generated {{ g.today }}</p>
+{% else %}
+<h1>Welcome back, {{ g.user.full_name.split()[0] }}!</h1>
+<p>{{ 'Campus-wide complaint overview' if g.admin else 'Here’s the latest on your complaints.' }}</p>
+{% endif %}</div>
+{% if request.endpoint=='reports' %}<button class="primary" id="print">{{ icon('print') }}Print Report</button>{% endif %}
+</div>
+<div class="stats">
+{% for label in ['Total Complaints'] + statuses|list %}
+<div class="panel stat s{{ loop.index0-1 }}"><span>{{ icon('complaints' if loop.first else label) }}</span><div>{{ label }}<b>{{ total if loop.first else counts[label] }}</b></div></div>
+{% endfor %}
+</div>
+{% if not g.admin %}<a class="primary new" href="{{ url_for('submit') }}">{{ icon('submit') }}Submit New Complaint</a>{% endif %}
+<div class="charts {{ 'student' if not g.admin }}">
+<section class="panel distribution"><h2>Status Distribution</h2>
+<div class="plot">
+<div class="ring" style="--pending:{{ counts.Pending*100/(total or 1) }}%;--active:{{ (counts.Pending+counts['In Progress'])*100/(total or 1) }}%" {% if not total %}data-empty{% endif %}>
+<div><b>{{ ('%g'|format(rate) ~ '%') if g.admin else total }}</b>{{ 'Resolution rate' if g.admin else 'Complaints' }}</div></div>
+<div class="legend">{% for label,n in counts.items() %}<div class="s{{ loop.index0 }}">{{ label }}<strong>{{ n }}</strong></div>{% endfor %}</div>
+</div></section>
+{% block categories_chart %}{% endblock %}
+{% if not g.admin %}{% include 'recent.html' %}{% endif %}
+</div>
+{% if g.admin and request.endpoint!='reports' %}{% include 'recent.html' %}{% endif %}
+{% endblock %}

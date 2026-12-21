@@ -1,0 +1,29 @@
+<svg class="campus" viewBox="0 0 720 365" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#81b5ff"/><stop offset="1" stop-color="#3263af"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2563eb" stop-opacity="0"/><stop offset="1" stop-color="#347af2" stop-opacity=".45"/></linearGradient>
+ <g id="tree"><path d="M0 0c-37 0-23-93 0-93S37 0 0 0" fill="#2655a3"/><path d="M0 15v-85m0 42 11-15M0-12l-13-16" stroke="#102652" stroke-width="3"/></g>
+ <g id="windows">{% for i in range(7) %}<path d="M{{ i*24 }} 0h13v27H{{ i*24 }}z" fill="{{ '#ffd995' if i in (1,4) else '#132f65' }}"/><path d="M{{ i*24 }} 10h13" stroke="#4269ae" stroke-width="2"/>{% endfor %}</g>
+ <g id="wing"><path fill="url(#wall)" d="M0 0h192v155H0z"/><path fill="#214681" d="M-5 0h197v9H-5zM0 50h192v6H0zM0 96h192v6H0z"/><path fill="#9ac7ff" d="M-7-4h199v5H-7z"/>
+ {% for i in range(3) %}<use href="#windows" x="15" y="{{ 16+i*45 }}"/>{% endfor %}</g>
+</defs>
+<path fill="url(#sky)" d="M0 0h720v340H0z"/>
+<circle cx="360" cy="218" r="185" fill="#4285f5" opacity=".13"/><circle cx="360" cy="218" r="149" fill="#508bfa" opacity=".14"/>
+<path d="M42 118h121m-96-8h57m397-38h135m-88-8h51M10 160h84m483-32h123" stroke="#78aaf9" opacity=".32" stroke-width="3" stroke-linecap="round"/>
+<path stroke="#8ab7fa" stroke-width="2.5" d="M158 58q8-2 13 6 3-8 12-9m-51 25q6 0 10 5 3-6 11-7m326 17q7-1 12 6 4-7 12-8"/>
+<path fill="#214680" d="M0 189h55v44h23v-82h43v65h495v-61h61v45h43v120H0z"/>
+<use href="#wing" x="87" y="171"/><use href="#wing" x="441" y="171"/>
+<path d="M360 76V13" stroke="#b7d7ff" stroke-width="3"/><path fill="#60a5fa" d="M362 15q18-8 43 1v22q-22-9-43-1"/>
+<path fill="#3262a9" d="M310 154V78h100v76z"/><path fill="#91c4ff" d="M303 77l57-26 57 26v5H303z"/>
+<circle cx="360" cy="108" r="21" fill="#d5ebff" stroke="#173770" stroke-width="5"/><path d="M360 94v14l10 5" stroke="#18366d" stroke-width="3"/>
+<path fill="#193974" d="M240 180h240v141H240z"/>
+<path fill="#77adf9" d="M227 177l133-49 133 49v10H227z"/><path d="M253 174l107-38 107 38z" fill="#295394"/><path d="M224 181h272" stroke="#c5e1ff" stroke-width="6"/>
+{% for x in [248,284,320,382,418,454] %}
+<g transform="translate({{x}} 191)"><path fill="url(#wall)" d="M0 0h18v116H0z"/><path fill="#a1cdff" d="M-4 0h26v7H-4zM-3 108h24v8H-3z"/><path d="M4 8v99" stroke="#9dcaff" stroke-width="3"/></g>
+{% endfor %}
+<path fill="#ffdc9e" d="M343 307v-42a17 17 0 0 1 34 0v42z"/><path stroke="#183874" stroke-width="4" d="M360 263v44m-18-44h36"/>
+{% for i in range(4) %}<path d="M{{235-i*8}} {{310+i*8}}h{{250+i*16}}" stroke="#709bdc" stroke-width="6"/>{% endfor %}
+{% for x,y,s in [(37,317,1.6),(95,311,1.1),(191,322,0.8),(550,316,1),(637,316,1.4),(704,303,1.1)] %}<use href="#tree" transform="translate({{x}} {{y}}) scale({{s}})"/>{% endfor %}
+<path fill="#10234a" d="M0 277q26-23 62 7 34-24 68 13 42-30 72 21l112 15h92l123-16q37-45 65-19 26-45 71-17 21-31 55-15v99H0z"/>
+<path fill="#294c86" d="M320 333h80l58 32H262z"/>
+</svg>

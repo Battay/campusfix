@@ -1,0 +1,8 @@
+{% extends 'student/dashboard.html' %}
+{% block categories_chart %}
+<section class="panel"><h2>Complaints by Category</h2>
+{% for category,n in bars.items() %}
+<div class="bar">{{ category }}<div><i style="width:{{ n*100/(bars.values()|max or 1) }}%"></i></div><strong>{{ n }}</strong></div>
+{% endfor %}
+</section>
+{% endblock %}

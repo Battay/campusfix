@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post" class="panel narrow">{{ csrf() }}
+<h1>Submit a Complaint</h1><p>All fields are required.</p>
+{{ input('Complaint Title','title','text','Briefly describe the issue',120) }}
+<label for="category">Category</label>
+<select name="category" id="category" required><option value="">Select a category</option>
+{% for c in categories %}<option {{ 'selected' if request.form.category==c }}>{{ c }}</option>{% endfor %}</select>
+{{ input('Campus Location','location','text','Building, floor or room number',100) }}
+<label for="description">Detailed Description</label>
+<textarea name="description" id="description" rows="6" maxlength="1500" required placeholder="What happened and when did you notice it?">{{ request.form.get('description','') }}</textarea>
+<small id="count"></small>
+<div class="actions"><button class="primary">Submit Complaint</button><a href="{{ url_for('dashboard') }}">Cancel</a></div>
+</form>
+{% endblock %}

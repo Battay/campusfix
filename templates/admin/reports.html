@@ -1,0 +1,7 @@
+{% extends 'admin/dashboard.html' %}
+{% block content %}
+{{ super() }}
+<section class="panel"><h2>Category Summary</h2>
+<table><thead><tr><th>Category</th><th>Complaints</th><th>Share of total</th></tr></thead>
+<tbody>{% for category,n in bars.items() %}<tr><td>{{ category }}</td><td>{{ n }}</td><td>{{ '%.1f'|format(100*n/(total or 1)) }}%</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}
